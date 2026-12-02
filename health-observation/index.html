@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家庭健康观察</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="prompts/weekly-review.js"></script>
+  <script defer src="observation.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">家庭健康观察</a>
+    <a href="case.html">项目案例 ↗</a>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow" id="app-mode">交互演示 · 虚构数据</p>
+      <h1>把日常记录<br>变成有据可查的观察。</h1>
+      <p>从晚饭、喝水、走路和夜醒这些小事开始，每周回看变化。点开日期就能核对当时的回答。</p>
+    </section>
+    <nav class="views" aria-label="演示页面">
+      <button data-view="report" aria-controls="report">观察周报</button>
+      <button data-view="timeline" aria-controls="timeline">答卷时间线</button>
+      <button data-view="fill" aria-controls="fill">手机填写</button>
+    </nav>
+    <section id="report" class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow" id="review-window"></p><h2>本周观察</h2></div>
+        <label>演示场景 <select id="scenario">
+          <option value="repeat">重复共现</option>
+          <option value="isolated">偶发波动</option>
+          <option value="missing">多日缺填</option>
+        </select></label>
+      </div>
+      <label id="end-date-label" hidden>回顾结束日 <input id="end-date" type="date"></label>
+      <div id="report-content" aria-live="polite"></div>
+      <div id="ai-panel" hidden>
+        <div class="actions"><button id="run-review" type="button" class="primary">生成 AI 回顾</button></div>
+        <p id="ai-status" class="muted" role="status"></p>
+        <div id="ai-review"></div>
+      </div>
+      <details>
+        <summary>查看 AI 回顾材料</summary>
+        <p class="muted">下方材料包含四周答卷、统计和提示词，可以复制给模型回顾历史、提出待验证的推测。</p>
+        <textarea id="prompt" readonly rows="8" aria-label="AI 回顾材料"></textarea>
+      </details>
+    </section>
+    <section id="timeline" class="panel" hidden>
+      <p class="eyebrow">最近四周</p>
+      <h2 tabindex="-1">答卷时间线</h2>
+      <div id="entries"></div>
+    </section>
+    <section id="fill" class="panel" hidden>
+      <h2>日常记录</h2>
+      <p class="muted" id="fill-hint">选择演示日期，提交后可以在时间线查看。请使用虚构内容。</p>
+      <form id="form">
+        <label>记录日期 <select id="answer-date" name="date"></select></label>
+        <div id="questions"></div>
+        <label for="note">还有什么想记录的？<span class="muted">（可跳过）</span></label>
+        <textarea id="note" name="note" rows="2" maxlength="200"></textarea>
+        <div class="actions">
+          <button type="submit" class="primary">保存记录</button>
+          <button type="button" id="reset">恢复演示数据</button>
+        </div>
+      </form>
+      <p class="status" id="status" role="status"></p>
+    </section>
+  </main>
+  <footer id="storage-hint">家庭健康观察 · 答卷仅保留在本次页面会话中</footer>
+</body>
+</html>

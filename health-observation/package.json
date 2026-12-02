@@ -1,0 +1,10 @@
+{
+  "name": "health-observation",
+  "version": "0.2.0",
+  "private": true,
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家庭健康观察 · 项目案例</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="case.html">项目案例</a>
+    <a href="index.html">打开交互演示 ↗</a>
+  </header>
+  <main class="case">
+    <section class="hero">
+      <p class="eyebrow">家庭照护 · 独立项目原型</p>
+      <h1>家庭健康观察</h1>
+      <p>晚饭吃了多少、今天走了多久，这些平常的答案记录得够久，会不会让我们更早看见一个人的生活状态在发生变化？</p>
+    </section>
+    <section class="panel">
+      <h2>从日常问题开始</h2>
+      <p>我想了解家人的长期状态，轻量的问题更容易反复回答。原型选取晚饭、夜醒、喝水和步行四个日常问题，保留一项可选补充。每题允许跳过，答卷缺失和单题未答都在统计中保留各自的含义。</p>
+      <p>周报用过去三周做比较。夜醒题问的是“昨晚”，所以系统把某天晚饭与次日填写的夜醒答案配在一起。报告附带可点击日期，照护者可以分别核对晚饭和夜醒记录。</p>
+    </section>
+    <section class="panel">
+      <h2>用 AI 回顾长期记录</h2>
+      <p>记录积累后，我希望借助模型检索历史答卷、归纳反复出现的变化，并结合生活备注提出待验证的解释。比如晚饭变少与夜醒在几晚同时出现时，可以回查其他周有无类似记录，再问问晚饭时间或作息是否也变了。后续记录可以支持或削弱这个推测。</p>
+      <p>网页可以导出四周虚构答卷和提示词。也可以配置本地模型，生成带引用的结构化回顾。</p>
+    </section>
+    <section class="panel">
+      <h2>从填写到回查</h2>
+      <div class="screens">
+        <figure><a href="mobile.png"><img src="mobile.png" alt="手机问卷的大按钮点选界面" loading="lazy"></a><figcaption>手机填写</figcaption></figure>
+        <figure><a href="report.png"><img src="report.png" alt="观察周报显示跨日共现次数和证据日期" loading="lazy"></a><figcaption>观察周报</figcaption></figure>
+        <figure><a href="timeline.png"><img src="timeline.png" alt="从周报打开 11 月 23 日的晚饭原始记录" loading="lazy"></a><figcaption>原始答卷回查</figcaption></figure>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>三个场景的验证</h2>
+      <table>
+        <thead><tr><th scope="col">场景</th><th scope="col">本周记录</th><th scope="col">报告判断</th></tr></thead>
+        <tbody>
+          <tr><td>重复共现</td><td>7 天填写，7 晚可配对，3 晚共现</td><td>展示三组原始记录与一个追问</td></tr>
+          <tr><td>偶发波动</td><td>7 天填写，7 晚可配对，1 晚共现</td><td>本周缺少重复共现的证据</td></tr>
+          <tr><td>多日缺填</td><td>3 天填写，2 晚可配对</td><td>可比较的记录不足</td></tr>
+        </tbody>
+      </table>
+      <p>测试使用四周虚构答卷，覆盖日期对齐、缺填和跳过对分母的影响。浏览器提供可复制的模型输入，周报页面使用可复现的规则统计。三种场景衡量的是原型行为，阈值为演示设定。</p>
+      <a href="index.html">查看周报并核对原始答卷 ↗</a>
+    </section>
+  </main>
+  <footer>家庭健康观察 · 所有演示记录均为虚构</footer>
+</body>
+</html>
